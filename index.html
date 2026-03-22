@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐼 MANDHAK 🐸 - My Special Love</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Comic Sans MS', cursive;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(45deg, #ffeaa7, #fab1a0, #fdcb6e, #e17055);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        /* Panda + Mandhak Background */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.1;
+        }
+        .panda { 
+            position: absolute;
+            top: 10%; left: 10%;
+            font-size: 15rem;
+            animation: float 6s ease-in-out infinite;
+        }
+        .mandhak { 
+            position: absolute;
+            bottom: 20%; right: 10%;
+            font-size: 12rem;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+        
+        /* Main Content */
+        .content {
+            background: rgba(255,255,255,0.95);
+            padding: 4rem 3rem;
+            border-radius: 40px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            max-width: 700px;
+            backdrop-filter: blur(20px);
+            border: 5px solid #ff7675;
+            animation: bounceIn 2s ease;
+            position: relative;
+            z-index: 10;
+        }
+        
+        h1 {
+            font-size: 4.5rem;
+            background: linear-gradient(45deg, #e17055, #fdcb6e, #00b894);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 0 rgba(255,255,255,0.5);
+        }
+        
+        .name {
+            font-size: 6rem;
+            background: linear-gradient(45deg, #fd79a8, #00cec9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+            animation: rainbow 4s infinite;
+        }
+        
+        .note {
+            font-size: 1.6rem;
+            line-height: 1.8;
+            color: #2d3436;
+            margin-bottom: 2rem;
+            animation: fadeInUp 2.5s ease;
+        }
+        
+        .love-sign {
+            font-size: 2rem;
+            color: #e17055;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        /* HEART RAIN */
+        .heart {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: 5;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content { padding: 3rem 2rem; margin: 2rem; }
+            h1 { font-size: 3rem; }
+            .name { font-size: 4rem; }
+            .note { font-size: 1.3rem; }
+            .panda, .mandhak { font-size: 8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Panda + Mandhak Background -->
+    <div class="background">
+        <div class="panda">🐼</div>
+        <div class="mandhak">🐸 MANDHAK</div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="content">
+        <h1>💖 LOVE RAIN 💖</h1>
+        <div class="name">🐸 MANDHAK 🐸</div>
+        
+        <div class="note">
+            <strong>Thnx for giving me lot of love and care 🥰</strong><br><br>
+            You are the <strong>BEST</strong>!<br>
+            Don't left me alone 😢<br>
+            <strong>Always stay with me 💕</strong><br><br>
+            Thnx for coming in my life<br>
+            <strong>My Special Mandhak 🐸🐼</strong>
+        </div>
+        
+        <div class="love-sign">
+            💕 Forever Yours 💕
+        </div>
+    </div>
+
+    <script>
+        // 🌧️ HEART RAIN ON LOAD 🌧️
+        function createHeart() {
+            const heart = document.createElement('div');
+            const hearts = ['💖', '💕', '💗', '💓', '💞', '❤️', '💝', '💟'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.className = 'heart';
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.fontSize = (Math.random() * 1 + 1) + 'rem';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        
+        // Start heart rain immediately!
+        setInterval(createHeart, 200);
+        
+        // Extra burst on load
+        for(let i = 0; i < 20; i++) {
+            setTimeout(createHeart, i * 100);
+        }
+        
+        // Welcome message
+        setTimeout(() => {
+            alert('🐸 MANDHAK 🐼\n💖 Welcome to your special love page! 💖');
+        }, 1000);
+    </script>
+</body>
+</html>
